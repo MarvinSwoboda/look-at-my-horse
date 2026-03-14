@@ -1,0 +1,12 @@
+[Unit]
+Description=USB Gadget DHCP for development
+After=network.target
+ConditionPathExists=/sys/class/net/usb0
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/dnsmasq --no-daemon --conf-file=/etc/horse-cam/usb-gadget-dhcp.conf
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Horse Trailer Camera WiFi Access Point
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/horse-cam-ap.sh
+
+[Install]
+WantedBy=multi-user.target

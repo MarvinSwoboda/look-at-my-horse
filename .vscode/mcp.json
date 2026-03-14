@@ -1,0 +1,34 @@
+{
+    "servers": {
+        "pi-ssh": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote-ssh",
+                "--host",
+                "10.55.0.1",
+                "--user",
+                "pi",
+                "--privateKey",
+                "~/.ssh/id_ed25519"
+            ],
+            "env": {}
+        },
+        "tablet-ssh": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote-ssh",
+                "--host",
+                "10.42.0.2",
+                "--user",
+                "cam",
+                "--privateKey",
+                "~/.ssh/id_ed25519"
+            ],
+            "env": {}
+        }
+    }
+}

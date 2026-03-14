@@ -1,0 +1,15 @@
+[Unit]
+Description=Horse Trailer Camera Stream Controller
+After=horse-cam-ap.service
+Requires=horse-cam-ap.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/stream-controller.py
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

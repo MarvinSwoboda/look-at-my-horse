@@ -1,0 +1,16 @@
+[Unit]
+Description=Horse Trailer Camera Viewer
+After=horse-cam-connect.service weston.service
+Wants=horse-cam-connect.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/horse-cam-viewer.py
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Restart=always
+RestartSec=3
+User=cam
+
+[Install]
+WantedBy=graphical.target
